@@ -6,6 +6,8 @@ The goal is to help find a safe, supported way to keep the modern Windows Touch 
 
 No screenshots, binaries, raw traces, private registry exports, license data, proprietary decompile dumps, or personal desktop details are included here.
 
+**Feedback Hub report: https://aka.ms/AA145as5** - if this affects you too, please upvote it.
+
 ## Why
 
 The modern Windows Touch Keyboard can disappear after input that Windows treats like physical keyboard input.
@@ -110,7 +112,7 @@ An accessibility setting such as "Keep the touch keyboard open when I use a phys
 ## Reported to Microsoft
 
 - Microsoft Disability Answer Desk chat (November 2026): directed to Feedback Hub; no escalation path or case number was offered.
-- Feedback Hub: submitted as an accessibility issue, link to be added.
+- Feedback Hub: https://aka.ms/AA145as5 (please upvote if this affects you too).
 
 ## Research Status
 
