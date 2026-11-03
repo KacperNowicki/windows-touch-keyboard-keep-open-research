@@ -21,22 +21,9 @@ The research goal is not to patch Windows binaries. The goal is to identify one 
 
 ## What Was Found
 
-VoiceBot can reproduce the issue through its own IPC command path.
+A VoiceBot command that presses a single key (`5`) reproduces the issue: Notepad receives the key, and right after that the modern Touch Keyboard disappears.
 
-The tested command shape was:
-
-```json
-{
-  "ClassName": "Input",
-  "MethodName": "SendKeys",
-  "Parameters": ["5"],
-  "IpcMode": 2
-}
-```
-
-VoiceBot returned success and Notepad received the key. After that hardware-keyboard-style input, the modern Touch Keyboard disappeared.
-
-VoiceBot reverse engineering showed that its keyboard delivery path uses Windows keyboard input APIs such as `SendInput`, scancode-style keyboard input, `MapVirtualKeyW`, and related fallback-style keyboard event paths.
+VoiceBot delivers keys through the standard Windows keyboard input API (`SendInput`), the same way many assistive and automation tools do. Windows treats that input like physical keyboard input, which is what triggers the hide.
 
 A useful discovery was that Win32 window visibility is misleading for this UI. `TextInputHost.exe` can keep a large visible `Windows.UI.Core.CoreWindow` even after the actual Touch Keyboard content disappears. Screenshot or pixel-based confirmation is more reliable than checking whether the `TextInputHost` window exists.
 
@@ -49,10 +36,9 @@ The repro flow was:
 1. Open Notepad.
 2. Focus the text editing area.
 3. Show the modern Windows Touch Keyboard.
-4. Call VoiceBot through its named-pipe IPC command path.
-5. Send `Input.SendKeys("5")`.
-6. Observe that Notepad receives `5`.
-7. Observe that the modern Touch Keyboard disappears.
+4. Use a VoiceBot command (or a physical key) to press `5`.
+5. Observe that Notepad receives `5`.
+6. Observe that the modern Touch Keyboard disappears.
 
 The relevant installed components inspected included:
 
